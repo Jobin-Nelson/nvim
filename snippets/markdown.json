@@ -1,0 +1,45 @@
+{
+  "title": {
+    "prefix": [
+      "title"
+    ],
+    "body": [
+      "${TM_FILENAME}"
+    ],
+    "description": "Title Case the filename"
+  },
+  "kanban": {
+    "prefix": [
+      "kanban"
+    ],
+    "body": [
+      "# To Do",
+      "$0",
+      "",
+      "# In Progress",
+      "",
+      "",
+      "# Done",
+      ""
+    ],
+    "description": "Kanban view in markdown"
+  },
+  "daily-update": {
+    "prefix": [
+      "daily-update"
+    ],
+    "body": [
+      "# Sequoia",
+      "",
+      "---",
+      "",
+      "# JASRA",
+      "",
+      "---",
+      "",
+      "# Jnelson4 update",
+      ""
+    ],
+    "description": "Daily update for work"
+  }
+}
