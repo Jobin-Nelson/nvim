@@ -171,11 +171,14 @@ end, { nargs = 0 })
 vim.api.nvim_create_user_command('Dot', function(opts)
   local bufnr = vim.api.nvim_get_current_buf()
   local buf_git_dir = vim.b.git_dir
+  local bang = opts.bang and '! ' or ' '
+
   vim.b.git_dir = vim.g.git_worktrees[1].gitdir
-  vim.cmd('Git ' .. opts.args)
+  vim.cmd('Git' .. bang .. opts.args)
   vim.b[bufnr].git_dir = buf_git_dir
 end, {
   nargs = '?',
+  bang = true,
   complete = function(a, l, p)
     return vim.fn['fugitive#Complete'](a, l, p, { git_dir = vim.g.git_worktrees[1].gitdir })
   end

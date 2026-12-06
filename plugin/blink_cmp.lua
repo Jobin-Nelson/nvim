@@ -6,7 +6,7 @@ vim.pack.add({
   'https://github.com/rafamadriz/friendly-snippets',
 
   -- dependencies
-  'https://github.com/kristijanhusak/vim-dadbod-completion',
+  -- 'https://github.com/kristijanhusak/vim-dadbod-completion',
 }, { confirm = false })
 
 
@@ -62,10 +62,10 @@ require('blink.cmp').setup({
         max_items = 3,
         min_keyword_length = 3,
       },
-      dadbad = {
-        name = 'Dadbod',
-        module = 'vim_dadbod_completion.blink',
-      }
+      -- dadbad = {
+      --   name = 'Dadbod',
+      --   module = 'vim_dadbod_completion.blink',
+      -- }
       -- lazydev = {
       --   name = "LazyDev",
       --   module = "lazydev.integrations.blink",
@@ -75,7 +75,11 @@ require('blink.cmp').setup({
     },
     default = { 'snippets', 'lsp', 'path', 'buffer' },
     per_filetype = {
-      sql = { 'snippets', 'dadbod', 'buffer' },
+      sql = {
+        'snippets',
+        -- 'dadbod',
+        'buffer'
+      },
     },
     -- optionally disable cmdline completions
     -- cmdline = {},

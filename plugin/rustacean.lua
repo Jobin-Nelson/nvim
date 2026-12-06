@@ -92,18 +92,10 @@ vim.api.nvim_create_autocmd('BufRead', {
   end,
 })
 
-vim.api.nvim_create_autocmd('FileType', {
-  group = vim.api.nvim_create_augroup('jobin/filetype', { clear = false }),
-  once = true,
-  pattern = {
-    'rust',
-  },
-  callback = function()
-    vim.pack.add({
-      {
-        src = 'https://github.com/mrcjkb/rustaceanvim',
-        version = vim.version.range('^9'),
-      }
-    }, { confirm = false })
-  end
-})
+
+vim.pack.add({
+  {
+    src = 'https://github.com/mrcjkb/rustaceanvim',
+    version = vim.version.range('^9'),
+  }
+}, { confirm = false })
