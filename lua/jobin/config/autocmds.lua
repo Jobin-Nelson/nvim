@@ -1,6 +1,6 @@
 vim.api.nvim_create_autocmd('TextYankPost', {
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op {higroup='Visual', timeout=200}
   end,
   group = vim.api.nvim_create_augroup('jobin/TextYankPost', { clear = true }),
   pattern = '*',

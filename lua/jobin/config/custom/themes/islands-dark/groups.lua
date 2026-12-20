@@ -31,7 +31,7 @@ function M.build(p)
     -- -----------------------------------------------------------------------
     Normal = { fg = p.fg, bg = p.bg },
     NormalNC = { fg = p.fg, bg = p.bg },
-    NormalFloat = { fg = p.fg, bg = p.popup_bg },
+    NormalFloat = { fg = p.fg },
     FloatBorder = { fg = p.popup_border },
     FloatTitle = { fg = p.fg, bg = p.popup_bg },
 
