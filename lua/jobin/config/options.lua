@@ -80,7 +80,7 @@ vim.opt.foldtext = "v:lua.require('jobin.config.custom.ui').custom_fold_text()"
 
 -- Split
 vim.opt.splitkeep = 'screen'
--- vim.opt.splitbelow = true
+vim.opt.splitbelow = true
 vim.opt.splitright = true
 
 

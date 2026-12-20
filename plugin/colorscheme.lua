@@ -26,4 +26,4 @@ vim.api.nvim_create_autocmd("Signal", {
   group = vim.api.nvim_create_augroup('jobin/matugen', { clear = false }),
 })
 
-vim.cmd('colorscheme cat')
+vim.cmd('colorscheme islands-dark')
