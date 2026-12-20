@@ -127,7 +127,7 @@ vim.g.loaded_node_provider = 0
 -- ┃                       Colorscheme                        ┃
 -- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 
-vim.cmd('colorscheme default')
+vim.cmd('colorscheme islands-dark')
 
 -- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 -- ┃                      Global Values                       ┃
