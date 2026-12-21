@@ -156,8 +156,8 @@ function M.rename_file(target_dir)
 
     local changes = {
       files = { {
-        oldUri = vim.uri_from_fname(original_filename),
-        newUri = vim.uri_from_fname(new_filename)
+        oldUri = vim.uri.from_fname(original_filename),
+        newUri = vim.uri.from_fname(new_filename)
       } }
     }
 
