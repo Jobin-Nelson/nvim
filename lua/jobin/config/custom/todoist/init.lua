@@ -137,8 +137,6 @@ function M.add_task()
   M.add_task_to_project(content)
 end
 
-
-
 -- vim.keymap.set('n', '<leader>rt', function() M.get_projects() end)
 -- vim.keymap.set('n', '<leader>rr', ':update | luafile %<cr>')
 return M

@@ -97,19 +97,16 @@ vim.opt.winbar = "%=%m %{expand('%:~:.')}"
 vim.opt.winborder = 'rounded'
 
 -- format
-vim.opt.formatoptions:append({
-    "c", -- In general, I like it when comments respect textwidth
-    "q", -- Allow formatting comments w/ gq
-    "r", -- But do continue when pressing enter.
-    "n", -- Indent past the formatlistpat, not underneath it.
-    "j", -- Auto-remove comments if possible.
-  })
-vim.opt.formatoptions:remove({
-    "a", -- Auto formatting is BAD.
-    "t", -- Don't auto format my code. I got linters for that.
-    "o", -- O and o, don't continue comments
-    "2", -- I'm not in gradeschool anymore
-})
+vim.opt.formatoptions:append("c") -- In general, I like it when comments respect textwidth
+vim.opt.formatoptions:append("q") -- Allow formatting comments w/ gq
+vim.opt.formatoptions:append("r") -- But do continue when pressing enter.
+vim.opt.formatoptions:append("n") -- Indent past the formatlistpat, not underneath it.
+vim.opt.formatoptions:append("j") -- Auto-remove comments if possible.
+
+vim.opt.formatoptions:remove("a") -- Auto formatting is BAD.
+vim.opt.formatoptions:remove("t") -- Don't auto format my code. I got linters for that.
+vim.opt.formatoptions:remove("o") -- O and o, don't continue comments
+vim.opt.formatoptions:remove("2") -- I'm not in gradeschool anymore
 
 -- disabled
 vim.g.loaded_python3_provider = 0

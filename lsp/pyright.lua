@@ -13,7 +13,7 @@ local function set_python_path(command)
   for _, client in ipairs(clients) do
     if client.settings then
       client.settings.python =
-        vim.tbl_deep_extend('force', client.settings.python --[[@as table]], { pythonPath = path })
+          vim.tbl_deep_extend('force', client.settings.python --[[@as table]], { pythonPath = path })
     else
       client.config.settings = vim.tbl_deep_extend('force', client.config.settings, { python = { pythonPath = path } })
     end
@@ -48,7 +48,7 @@ return {
     vim.api.nvim_buf_create_user_command(bufnr, 'LspPyrightOrganizeImports', function()
       local params = {
         command = 'pyright.organizeimports',
-        arguments = { vim.uri_from_bufnr(bufnr) },
+        arguments = { vim.uri.from_bufnr(bufnr) },
       }
 
       -- Using client.request() directly because "pyright.organizeimports" is private
