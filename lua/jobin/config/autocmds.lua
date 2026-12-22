@@ -30,3 +30,11 @@ vim.api.nvim_create_autocmd({ 'FileType' }, {
 -- })
 
 
+vim.api.nvim_create_autocmd('FileType', {
+  group = vim.api.nvim_create_augroup('jobin/dir', { clear = true }),
+  desc = 'Delete directory buffers',
+  pattern = 'directory',
+  callback = function(_)
+    vim.opt_local.bufhidden = 'wipe'
+  end
+})

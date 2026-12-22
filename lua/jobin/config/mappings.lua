@@ -5,10 +5,13 @@ map({ 'n', 'v' }, '<Space>', '<Nop>', { silent = true })
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
+-- Netrw
+-- map('n', '<leader>e', '<cmd>Lexplore 30<cr>', { desc = 'Open Explorer (cwd)' })
+-- map('n', '<leader>E', '<cmd>silent! Lexplore %:h<cr>', { desc = 'Open Explorer (file)' })
+-- map('n', '-', '<cmd>Ex<cr>', { desc = 'Open Explorer' })
+
 -- Basic
-map('n', '<leader>e', '<cmd>Lexplore 30<cr>', { desc = 'Open Explorer (cwd)' })
-map('n', '<leader>E', '<cmd>silent! Lexplore %:h<cr>', { desc = 'Open Explorer (file)' })
-map('n', '-', '<cmd>Ex<cr>', { desc = 'Open Explorer' })
+map('n', '-', '<Plug>(nvim-dir-up)', { desc = 'Open Explorer' })
 map({ 'n', 'x' }, 'k', "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true })
 map({ 'n', 'x' }, 'j', "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
 map('v', '<', '<gv', { silent = true, desc = 'Indent Inward' })
@@ -106,6 +109,7 @@ map('n', '<leader>Lh', function() require('jobin.config.custom.lsp').stop_hidden
 map('n', '<leader>Lp', function() require('jobin.config.custom.lsp').display_active_lsp() end,
   { desc = 'Display active LSP clients' })
 map('n', '<leader>h', function() require('jobin.config.custom.utils').edit_arglist() end, { desc = 'Edit Arglist' })
+map('n', '<leader>a', [[:silent %argdelete | argadd `find . -type f -iname ''` | args]] .. ('<Left>'):rep(9), { desc = 'Load Argument List' })
 -- map('n', '<leader>jj', function() require("jobin.config.custom.utils").start_journal() end, { desc = 'Start Journal' })
 -- map('n', '<leader>jt', function() require("jobin.config.custom.org_tangle").tangle() end, { desc = 'Org Tangle' })
 

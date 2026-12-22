@@ -89,7 +89,6 @@ vim.opt.splitkeep = 'screen'
 vim.opt.splitbelow = true
 vim.opt.splitright = true
 
-
 -- Session
 vim.opt.sessionoptions = 'curdir,folds,globals,help,tabpages,terminal,winsize'
 vim.opt.runtimepath:append('.nvim') -- project level nvim config
@@ -116,12 +115,18 @@ vim.opt.formatoptions:remove("2") -- I'm not in gradeschool anymore
 
 -- Netrw
 vim.g.netrw_bufsettings = 'noma nomod nu rnu nowrap ro nobl'
+vim.g.netrw_liststyle = 3 -- tree view
+vim.g.netrw_banner = 0 -- hide the top banner
+vim.g.netrw_winsize = 25 -- fix the left split width
+vim.g.netrw_browse_split = 0 -- open files in the previous window
+vim.g.netrw_altfile = 1 -- keep the alternate file correct
 
 -- disabled
 vim.g.loaded_python3_provider = 0
 vim.g.loaded_node_provider = 0
--- vim.g.loaded_netrw = 1
--- vim.g.loaded_netrwPlugin = 1
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+-- vim.g.loaded_nvim_dir_plugin = 1
 
 -- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 -- ┃                       Colorscheme                        ┃
