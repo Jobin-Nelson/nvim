@@ -13,8 +13,6 @@ vim.api.nvim_create_autocmd('LspAttach', {
     map('gD', vim.lsp.buf.declaration, 'Goto [D]eclaration')
     map('<leader>lq', vim.diagnostic.setloclist, 'Set diagnostic quickfix')
 
-    map('<leader>lwa', vim.lsp.buf.add_workspace_folder, 'Lsp Workspace Add folder')
-    map('<leader>lwr', vim.lsp.buf.remove_workspace_folder, 'Lsp Workspace Remove folder')
     map('<leader>lwl', function()
       vim.notify(
         vim.inspect(vim.lsp.buf.list_workspace_folders()),
@@ -22,6 +20,15 @@ vim.api.nvim_create_autocmd('LspAttach', {
         { title = 'LSP' }
       )
     end, 'Lsp Workspace List folders')
+    map('<leader>lwa', vim.lsp.buf.add_workspace_folder, 'Lsp Workspace Add folder')
+    map('<leader>lwr', vim.lsp.buf.remove_workspace_folder, 'Lsp Workspace Remove folder')
+    map('<leader>lwd', function()
+      vim.fn.setloclist(0, {}, 'r', {
+        title = 'Workspace Diagnostics',
+        items = vim.diagnostic.toqflist(vim.diagnostic.get())
+      })
+      vim.cmd('lwindow')
+    end, 'Lsp Workspace Remove folder')
 
     local client = vim.lsp.get_client_by_id(args.data.client_id)
     if not client then return end
