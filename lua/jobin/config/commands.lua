@@ -184,3 +184,27 @@ end, {
 })
 
 vim.api.nvim_create_user_command('Setlang', 'compiler pyunit | set makeprg=python3', { nargs = 0 })
+
+vim.api.nvim_create_user_command('Afind', function(opts)
+  local pattern = opts.args
+  if not pattern or pattern == '' then return end
+
+  vim.print(pattern)
+  local files = vim.fn.systemlist({
+    'find', '.', '(',
+    '-path', '*/.*',
+    '-o', '-name', 'node_modules',
+    '-o', '-name', 'venv',
+    '-o', '-name', 'undodir',
+    ')',
+    '-prune', '-o', '-type', 'f', '-iname', pattern, '-print'
+  })
+
+  vim.cmd('silent! %argdelete')
+
+  if #files > 0 then
+    vim.cmd.argadd(files)
+  end
+
+  vim.cmd.args()
+end, { nargs = 1, complete = 'file' })

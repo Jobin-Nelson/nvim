@@ -109,7 +109,7 @@ map('n', '<leader>Lh', function() require('jobin.config.custom.lsp').stop_hidden
 map('n', '<leader>Lp', function() require('jobin.config.custom.lsp').display_active_lsp() end,
   { desc = 'Display active LSP clients' })
 map('n', '<leader>h', function() require('jobin.config.custom.utils').edit_arglist() end, { desc = 'Edit Arglist' })
-map('n', '<leader>a', [[:silent %argdelete | argadd `find . -type f -iname ''` | args]] .. ('<Left>'):rep(9), { desc = 'Load Argument List' })
+map('n', '<leader>a', [[:silent! %argdelete | argadd `find . \( -path '*/.*' -o -name 'node_modules' -o -name 'venv' -o -name 'undodir' \) -prune -o -type f -iname '' -print` | args]] .. ('<Left>'):rep(16), { desc = 'Load Argument List' })
 -- map('n', '<leader>jj', function() require("jobin.config.custom.utils").start_journal() end, { desc = 'Start Journal' })
 -- map('n', '<leader>jt', function() require("jobin.config.custom.org_tangle").tangle() end, { desc = 'Org Tangle' })
 
