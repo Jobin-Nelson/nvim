@@ -169,16 +169,10 @@ end, { nargs = 0 })
 
 -- Dotfiles
 vim.api.nvim_create_user_command('Dot', function(opts)
-  local bufnr = vim.api.nvim_get_current_buf()
-  local buf_git_dir = vim.b.git_dir
-  vim.b.git_dir = vim.g.git_worktrees[1].gitdir
-  vim.cmd('Git ' .. opts.args)
-  vim.b[bufnr].git_dir = buf_git_dir
+  local cmd = '!git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME '
+  vim.cmd(cmd .. opts.args)
 end, {
-  nargs = '?',
-  complete = function(a, l, p)
-    return vim.fn['fugitive#Complete'](a, l, p, { git_dir = vim.g.git_worktrees[1].gitdir })
-  end
+  nargs = '+',
 })
 
 -- Change fonts
@@ -189,21 +183,4 @@ end, {
   nargs = 0,
 })
 
--- Diff files from git branch
-vim.api.nvim_create_user_command('DiffBranch', function(opts)
-  require('jobin.config.custom.fzf.pickers').fzf_git_diff_branch(opts.args)
-end, {
-  nargs = 1,
-  force = true,
-  complete = function()
-    local branches = vim.fn.systemlist 'git branch --all --sort=-committerdate'
-    if vim.v.shell_error == 0 then
-      return vim.tbl_map(function(x)
-        return x:match('[^%s%*]+'):gsub('^remotes/', '')
-      end, branches)
-    end
-  end,
-})
-
 vim.api.nvim_create_user_command('Setlang', 'compiler pyunit | set makeprg=python3', { nargs = 0 })
-
