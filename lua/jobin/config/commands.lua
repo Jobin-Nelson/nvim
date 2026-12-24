@@ -225,27 +225,10 @@ vim.api.nvim_create_user_command('Find', function(opts)
   end
   table.insert(cmd, '-print')
 
-  local files = vim.fn.systemlist(cmd)
-
-  local title = ' Find Files '
-  local jwin = require('jobin.config.custom.utils').create_floating_window({
-    title = title,
-    width = 0.6,
-    height = 0.5,
+  require('jobin.config.find').find_files({
+    cmd = cmd,
+    title = ' Find Files '
   })
-  -- local jwin = require('jobin.config.custom.utils').create_bottom_window()
-
-  local win_opts = {
-    number = true,
-    relativenumber = true,
-  }
-  for field, value in pairs(win_opts) do
-    vim.api.nvim_set_option_value(field, value, { win = jwin.win })
-  end
-
-  vim.api.nvim_buf_set_lines(jwin.buf, 0, -1, false, files)
-
-  require('jobin.config.find').win_keymaps(jwin)
 end, { nargs = '?', complete = 'file' })
 
 
@@ -253,41 +236,11 @@ vim.api.nvim_create_user_command('Gfind', function(opts)
   local pattern = opts.args
   local cmd = 'git ls-files --full-name'
 
-  if pattern and pattern ~= '' then
-    cmd = cmd .. ' | grep -i ' .. vim.fn.shellescape(pattern)
-  end
-
-  vim.system({ 'sh', '-c', cmd }, { text = true }, function(res)
-    if res.code ~= 0 and res.code ~= 1 then
-      vim.schedule(function()
-        vim.notify('Command failed: ' .. (res.stderr or ''), vim.log.levels.ERROR)
-      end)
-      return
-    end
-
-    local files = vim.split(res.stdout or '', '\n', { trimempty = true })
-    vim.schedule(function()
-      local title = ' Git Files '
-      local jwin = require('jobin.config.custom.utils').create_floating_window({
-        title = title,
-        width = 0.6,
-        height = 0.5,
-      })
-      -- local jwin = require('jobin.config.custom.utils').create_bottom_window()
-
-      local win_opts = {
-        number = true,
-        relativenumber = true,
-      }
-      for field, value in pairs(win_opts) do
-        vim.api.nvim_set_option_value(field, value, { win = jwin.win })
-      end
-
-      vim.api.nvim_buf_set_lines(jwin.buf, 0, -1, false, files)
-
-      require('jobin.config.find').win_keymaps(jwin)
-    end)
-  end)
+  require('jobin.config.find').find_files({
+    cmd = cmd,
+    pattern = pattern,
+    title = ' Git Files '
+  })
 end, { nargs = '?', complete = 'file' })
 
 
@@ -296,39 +249,9 @@ vim.api.nvim_create_user_command('Dfind', function(opts)
   local cmd = ('git --git-dir=%s/.dotfiles/ --work-tree=%s ls-tree --name-only --full-tree -r HEAD'):format(vim.env.HOME,
     vim.env.HOME)
 
-  if pattern and pattern ~= '' then
-    cmd = cmd .. ' | grep -i ' .. vim.fn.shellescape(pattern)
-  end
-
-  vim.system({ 'sh', '-c', cmd }, { text = true }, function(res)
-    if res.code ~= 0 and res.code ~= 1 then
-      vim.schedule(function()
-        vim.notify('Command failed: ' .. (res.stderr or ''), vim.log.levels.ERROR)
-      end)
-      return
-    end
-
-    local files = vim.split(res.stdout or '', '\n', { trimempty = true })
-    vim.schedule(function()
-      local title = ' Dot Files '
-      local jwin = require('jobin.config.custom.utils').create_floating_window({
-        title = title,
-        width = 0.6,
-        height = 0.5,
-      })
-      -- local jwin = require('jobin.config.custom.utils').create_bottom_window()
-
-      local win_opts = {
-        number = true,
-        relativenumber = true,
-      }
-      for field, value in pairs(win_opts) do
-        vim.api.nvim_set_option_value(field, value, { win = jwin.win })
-      end
-
-      vim.api.nvim_buf_set_lines(jwin.buf, 0, -1, false, files)
-
-      require('jobin.config.find').win_keymaps(jwin)
-    end)
-  end)
+  require('jobin.config.find').find_files({
+    cmd = cmd,
+    pattern = pattern,
+    title = ' Dot Files '
+  })
 end, { nargs = '?', complete = 'file' })

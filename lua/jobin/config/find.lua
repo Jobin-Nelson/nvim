@@ -13,6 +13,19 @@
 
 -- vim.opt.findfunc = "v:lua.my_find"
 
+-- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+-- ┃                          Types                           ┃
+-- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+---@class JFindOpts
+---@field cmd string|string[]
+---@field pattern string?
+---@field title string?
+
+-- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+-- ┃                   Core Implementation                    ┃
+-- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
 local M = {}
 
 ---@param opts JWin
@@ -34,6 +47,51 @@ function M.win_keymaps(opts)
   vim.keymap.set('n', '<leader><C-f>', function()
     require('jobin.config.custom.utils').toggle_floating(opts, ' Find Files ')
   end, { buf = opts.buf })
+end
+
+---@param opts JFindOpts
+function M.find_files(opts)
+  local pattern = opts.pattern
+  local cmd = opts.cmd
+
+  if type(cmd) == 'string' then
+    if pattern and pattern ~= '' then
+      cmd = opts.cmd .. ' | grep -i ' .. vim.fn.shellescape(pattern)
+    end
+    cmd = { 'sh', '-c', cmd }
+  end
+
+
+  vim.system(cmd, { text = true }, function(res)
+    if res.code ~= 0 and res.code ~= 1 then
+      vim.schedule(function()
+        vim.notify('Command failed: ' .. (res.stderr or ''), vim.log.levels.ERROR)
+      end)
+      return
+    end
+
+    local files = vim.split(res.stdout or '', '\n', { trimempty = true })
+    vim.schedule(function()
+      local jwin = require('jobin.config.custom.utils').create_floating_window({
+        title = opts.title,
+        width = 0.6,
+        height = 0.5,
+      })
+      -- local jwin = require('jobin.config.custom.utils').create_bottom_window()
+
+      local win_opts = {
+        number = true,
+        relativenumber = true,
+      }
+      for field, value in pairs(win_opts) do
+        vim.api.nvim_set_option_value(field, value, { win = jwin.win })
+      end
+
+      vim.api.nvim_buf_set_lines(jwin.buf, 0, -1, false, files)
+
+      require('jobin.config.find').win_keymaps(jwin)
+    end)
+  end)
 end
 
 return M
