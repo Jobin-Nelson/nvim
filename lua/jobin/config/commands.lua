@@ -189,7 +189,6 @@ vim.api.nvim_create_user_command('Afind', function(opts)
   local pattern = opts.args
   if not pattern or pattern == '' then return end
 
-  vim.print(pattern)
   local files = vim.fn.systemlist({
     'find', '.', '(',
     '-path', '*/.*',
@@ -208,3 +207,60 @@ vim.api.nvim_create_user_command('Afind', function(opts)
 
   vim.cmd.args()
 end, { nargs = 1, complete = 'file' })
+
+
+vim.api.nvim_create_user_command('Find', function(opts)
+  local pattern = opts.args
+  local cmd = {
+    'find', '.', '(',
+    '-path', '*/.*',
+    '-o', '-name', 'node_modules',
+    '-o', '-name', 'venv',
+    '-o', '-name', 'undodir',
+    ')',
+    '-prune', '-o', '-type', 'f'
+  }
+
+  if pattern and pattern ~= '' then
+    vim.list_extend(cmd, { '-iname', pattern })
+  end
+  table.insert(cmd, '-print')
+
+  local files = vim.fn.systemlist(cmd)
+
+  local title = ' Find Files '
+  local jwin = require('jobin.config.custom.utils').create_floating_window({
+    title = title,
+    width = 0.6,
+    height = 0.5,
+  })
+  -- local jwin = require('jobin.config.custom.utils').create_bottom_window()
+
+  local win_opts = {
+    number = true,
+    relativenumber = true,
+  }
+  for field, value in pairs(win_opts) do
+    vim.api.nvim_set_option_value(field, value, { win = jwin.win })
+  end
+
+  vim.api.nvim_buf_set_lines(jwin.buf, 0, -1, false, files)
+
+  local keymaps = {
+    ['<Enter>'] = 'edit ',
+    ['<C-s>'] = 'vsp ',
+    ['<C-x>'] = 'sp ',
+    ['<C-t>'] = 'tabedit ',
+  }
+  for map, com in pairs(keymaps) do
+    vim.keymap.set('n', map, function()
+      local sel_file = vim.api.nvim_get_current_line()
+      vim.api.nvim_win_close(jwin.win, true)
+      vim.cmd(com .. sel_file)
+    end, { buf = jwin.buf })
+  end
+
+  vim.keymap.set('n', '<leader><C-f>', function()
+    require('jobin.config.custom.utils').toggle_floating(jwin, ' Find Files ')
+  end, { buf = jwin.buf })
+end, { nargs = '?', complete = 'file' })

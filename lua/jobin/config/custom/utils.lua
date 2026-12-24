@@ -104,6 +104,14 @@ local function tmux_floating_window(cmd, opts)
   vim.system(tmux_cmd):wait()
 end
 
+---@return integer
+local function create_scratch_buffer()
+  local buf = vim.api.nvim_create_buf(false, true)
+  vim.api.nvim_set_option_value('bufhidden', 'wipe', { buf = buf })
+  return buf
+end
+
+
 -- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 -- ┃                    Public functions                      ┃
 -- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
@@ -456,7 +464,7 @@ function M.create_floating_window(opts)
   local row = math.floor((vim.o.lines - height) / 2)
 
   local buf = (opts.buf and vim.api.nvim_buf_is_valid(opts.buf))
-      and opts.buf or vim.api.nvim_create_buf(false, true)
+      and opts.buf or create_scratch_buffer()
 
   local win = vim.api.nvim_open_win(buf, true, {
     relative = 'editor',
@@ -473,35 +481,51 @@ function M.create_floating_window(opts)
   return { buf = buf, win = win }
 end
 
----@param buf integer
+---@param opts JWin
+---@param title string?
+function M.toggle_floating(opts, title)
+  local win_conf = vim.api.nvim_win_get_config(opts.win)
+  if win_conf.relative == '' then
+    local width, height = get_floating_window_size()
+    local col = math.floor((vim.o.columns - width) / 2)
+    local row = math.floor((vim.o.lines - height) / 2)
+    vim.api.nvim_win_set_config(opts.win, {
+      relative = 'editor',
+      width = width,
+      height = height,
+      col = col,
+      row = row,
+      style = 'minimal',
+      border = title and 'rounded' or 'none',
+      title = title,
+      title_pos = title and 'center',
+    })
+  else
+    vim.api.nvim_win_set_config(opts.win, { split = 'below', win = -1 })
+  end
+end
+
+---@param opts JFWinOpts?
 ---@return JWin
-function M.create_bottom_window(buf)
-  buf = vim.api.nvim_buf_is_valid(buf)
-      and buf or vim.api.nvim_create_buf(false, true)
-  vim.cmd(('botright sb%s'):format(buf))
-  local win = vim.api.nvim_get_current_win()
+function M.create_bottom_window(opts)
+  opts = opts or {}
+  local buf = (opts.buf and vim.api.nvim_buf_is_valid(opts.buf))
+      and opts.buf or create_scratch_buffer()
 
-  local options = {
-    win = {
-      number = false,
-      relativenumber = false,
-      winfixheight = true,
-    },
-    buf = {
-      buflisted = false,
-    }
+  local win = vim.api.nvim_open_win(buf, true, {
+    split = 'below',
+    height = opts.height,
+    win = -1
+  })
+
+  local win_opts = {
+    number = false,
+    relativenumber = false,
+    -- winfixheight = true,
   }
-
-  vim.schedule(function()
-    for field, value in pairs(options.win) do
-      vim.api.nvim_set_option_value(field, value, { scope = 'local', win = win })
-    end
-
-    for field, value in pairs(options.buf) do
-      vim.api.nvim_set_option_value(field, value, { buf = buf })
-    end
-  end)
-
+  for field, value in pairs(win_opts) do
+    vim.api.nvim_set_option_value(field, value, { scope = 'local', win = win })
+  end
   return { buf = buf, win = win }
 end
 

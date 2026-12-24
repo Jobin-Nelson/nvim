@@ -4,14 +4,15 @@
 
 vim.api.nvim_create_autocmd('LspAttach', {
   group = vim.api.nvim_create_augroup('LspAttachKeyMaps', { clear = true }),
-  callback = function(args)
+  callback = function(ev)
     local map = function(keys, func, desc, mode)
-      vim.keymap.set(mode or 'n', keys, func, { buffer = args.buf, desc = desc })
+      vim.keymap.set(mode or 'n', keys, func, { buffer = ev.buf, desc = desc })
     end
 
     map('gd', vim.lsp.buf.definition, 'Goto [D]efinition')
     map('gD', vim.lsp.buf.declaration, 'Goto [D]eclaration')
     map('<leader>lq', vim.diagnostic.setloclist, 'Set diagnostic quickfix')
+    map('<leader>lf', vim.lsp.buf.format, '[L]sp [F]ormat')
 
     map('<leader>lwl', function()
       vim.notify(
@@ -30,17 +31,30 @@ vim.api.nvim_create_autocmd('LspAttach', {
       vim.cmd('lwindow')
     end, 'Lsp Workspace Remove folder')
 
-    local client = vim.lsp.get_client_by_id(args.data.client_id)
+    local client = vim.lsp.get_client_by_id(ev.data.client_id)
     if not client then return end
 
     -- Native Completion
     if client:supports_method('textDocument/completion') then
-      vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
+      vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
     end
 
     if client:supports_method('textDocument/codeLens') then
       map('<leader>ll', require('jobin.config.custom.ui').toggle_codelens, 'Toggle Codelens')
       -- vim.lsp.codelens.enable()
+    end
+
+    -- Auto format on save
+    if not client:supports_method('textDocument/willSaveWaitUntil')
+      and client:supports_method('textDocument/formatting') then
+      vim.api.nvim_create_autocmd('BufWritePre', {
+        group = vim.api.nvim_create_augroup('jobin/FormatOnSave', { clear=false }),
+        buffer = ev.buf,
+        callback = function()
+          -- vim.lsp.buf.format({ bufnr = ev.buf, id = client.id, timeout_ms = 1000 })
+          vim.lsp.buf.format({ bufnr = ev.buf, id = client.id, async = false})
+        end,
+      })
     end
   end,
   desc = 'Create keymaps for lsp attached buffers',
@@ -122,7 +136,7 @@ local servers = {
   'marksman',
   'nil_ls',
   'pyright',
-  -- 'ruff',
+  'ruff',
   'vtsls',
   'tailwindcss',
   -- 'emmet_language_server',

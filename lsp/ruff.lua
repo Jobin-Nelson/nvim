@@ -1,23 +1,20 @@
 ---@type vim.lsp.Config
 return {
+  cmd = { 'ruff', 'server' },
+  filetypes = { 'python' },
+  root_markers = { 'pyproject.toml', 'ruff.toml', '.git' },
   cmd_env = { RUFF_TRACE = 'messages' },
   init_options = {
     settings = {
+      lint = {
+        enable = false,
+      },
       logLevel = "error",
     },
   },
-  on_attach = function(client, bufnr)
-    vim.keymap.set('n', '<leader>lo', function()
-      vim.lsp.buf.code_action({
-        apply = true,
-        context = {
-          only = { 'source.organizeImports' },
-          diagnostics = {},
-        },
-      })
-    end, { buffer = bufnr, desc = 'Organize Imports' })
-
-    -- Disable hover in favor of Pyright
-    client.server_capabilities.hoverProvider = false
+  on_init = function(client)
+    -- so that we can have format on save since ruff dynamic registers
+    -- formatting capabilities
+    client.server_capabilities.documentFormattingProvider = true
   end
 }

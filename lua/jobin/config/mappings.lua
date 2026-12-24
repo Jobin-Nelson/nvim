@@ -11,6 +11,8 @@ vim.g.maplocalleader = ' '
 -- map('n', '-', '<cmd>Ex<cr>', { desc = 'Open Explorer' })
 
 -- Basic
+-- map('n', '<leader>e', '<cmd>topleft 30vsp .<cr>', { desc = 'Open Explorer (cwd)' })
+-- map('n', '<leader>E', '<cmd>topleft 30vsp %:h<cr>', { desc = 'Open Explorer (file)' })
 map('n', '-', '<Plug>(nvim-dir-up)', { desc = 'Open Explorer' })
 map({ 'n', 'x' }, 'k', "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true })
 map({ 'n', 'x' }, 'j', "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
@@ -90,9 +92,7 @@ map('n', '<leader>jp', '<cmd>set relativenumber! number! showmode! showcmd! hidd
 map('v', '<leader>jT', ":!tr -s ' ' | column -t -s '|' -o '|'<cr>", { desc = 'Format Table' })
 map({ 'n', 'v' }, '<leader>jyd', function() require('jobin.config.custom.utils').yank_dedent() end,
   { desc = 'Copy Dedent Text' })
-map('n', '<leader>jyc',
-  ':redir @+> <bar>  <bar> redir END<Left><Left><Left><Left><Left><Left><Left><Left><Left><Left><Left><Left>',
-  { desc = 'Copy Output' })
+map('n', '<leader>jyc', ':redir @+> <bar>  <bar> redir END' .. ('<Left>'):rep(12), { desc = 'Copy Output' })
 map('n', '<leader>jo', ":<Up><Home>put=execute('<End>')<cr>", { desc = 'Output to buffer' })
 map('n', '<leader>jb', function() require("jobin.config.custom.utils").box(60) end, { desc = 'Box header' })
 map('n', '<leader>jB', function() require("jobin.config.custom.utils").box() end, { desc = 'Box word' })
@@ -109,7 +109,9 @@ map('n', '<leader>Lh', function() require('jobin.config.custom.lsp').stop_hidden
 map('n', '<leader>Lp', function() require('jobin.config.custom.lsp').display_active_lsp() end,
   { desc = 'Display active LSP clients' })
 map('n', '<leader>h', function() require('jobin.config.custom.utils').edit_arglist() end, { desc = 'Edit Arglist' })
-map('n', '<leader>a', [[:silent! %argdelete | argadd `find . \( -path '*/.*' -o -name 'node_modules' -o -name 'venv' -o -name 'undodir' \) -prune -o -type f -iname '' -print` | args]] .. ('<Left>'):rep(16), { desc = 'Load Argument List' })
+map('n', '<leader>a',
+  [[:silent! %argdelete | argadd `find . \( -path '*/.*' -o -name 'node_modules' -o -name 'venv' -o -name 'undodir' \) -prune -o -type f -iname '' -print` | args]] ..
+  ('<Left>'):rep(16), { desc = 'Load Argument List' })
 -- map('n', '<leader>jj', function() require("jobin.config.custom.utils").start_journal() end, { desc = 'Start Journal' })
 -- map('n', '<leader>jt', function() require("jobin.config.custom.org_tangle").tangle() end, { desc = 'Org Tangle' })
 

@@ -8,7 +8,7 @@ local M = {}
 local function term_open()
   if not vim.api.nvim_win_is_valid(terminal_state.win) then
     -- terminal_state = require('jobin.config.custom.utils').create_floating_window { buf = terminal_state.buf }
-    terminal_state = require('jobin.config.custom.utils').create_bottom_window(terminal_state.buf)
+    terminal_state = require('jobin.config.custom.utils').create_bottom_window({ buf = terminal_state.buf })
     if vim.bo[terminal_state.buf].buftype ~= 'terminal' then
       vim.cmd.term()
     end
@@ -75,4 +75,3 @@ end
 -- vim.keymap.set('n', '<leader>rr', ':update | luafile %<cr>')
 
 return M
-

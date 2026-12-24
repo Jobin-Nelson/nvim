@@ -13,7 +13,6 @@ vim.opt.scrolloff = 8
 vim.opt.sidescrolloff = 8
 vim.opt.smoothscroll = true
 
-
 -- Indentation
 vim.opt.tabstop = 2
 vim.opt.softtabstop = 2
