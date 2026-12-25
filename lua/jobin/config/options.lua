@@ -46,6 +46,16 @@ vim.opt.list = true
 vim.opt.listchars = "tab:󰅂 ,trail:-,nbsp:+"
 require('vim._core.ui2').enable({ msg = { target = 'cmd' } })
 
+-- Completion
+vim.opt.path:append('**')
+vim.opt.pumheight = 10
+vim.opt.pumblend = 0
+vim.opt.completeopt = 'fuzzy,menu,menuone,noinsert,popup,preview'
+vim.opt.wildmode = "noselect,list,lastused"
+vim.opt.wildignore = "*/.git/*,*/node_modules/*,*/venv/*,*/undodir/*,*/.vim/*,*/dist/*,*/build/*,*/target/*,*/.cache/*"
+-- vim.opt.wildignore = "undodir*"
+vim.opt.wildoptions = 'fuzzy,pum'
+vim.opt.wildmenu = true
 
 -- File handling
 vim.opt.backup = false
@@ -58,7 +68,6 @@ vim.opt.autoread = true
 
 -- Behavior
 -- vim.opt.iskeyword:append('-')
--- vim.opt.path:append('**')
 vim.opt.mouse = 'a'
 vim.opt.clipboard = vim.env.SSH_TTY and "" or "unnamedplus" -- Sync with system clipboard
 
@@ -82,7 +91,6 @@ vim.opt.foldtext = "v:lua.require('jobin.config.custom.ui').custom_fold_text()"
 vim.opt.splitkeep = 'screen'
 vim.opt.splitbelow = true
 vim.opt.splitright = true
-
 
 -- Session
 vim.opt.sessionoptions = 'curdir,folds,globals,help,tabpages,terminal,winsize'
@@ -108,6 +116,14 @@ vim.opt.formatoptions:remove("t") -- Don't auto format my code. I got linters fo
 vim.opt.formatoptions:remove("o") -- O and o, don't continue comments
 vim.opt.formatoptions:remove("2") -- I'm not in gradeschool anymore
 
+-- Netrw
+vim.g.netrw_bufsettings = 'noma nomod nu rnu nowrap ro nobl'
+vim.g.netrw_liststyle = 3    -- tree view
+vim.g.netrw_banner = 0       -- hide the top banner
+vim.g.netrw_winsize = 25     -- fix the left split width
+vim.g.netrw_browse_split = 0 -- open files in the previous window
+vim.g.netrw_altfile = 1      -- keep the alternate file correct
+
 -- disabled
 vim.g.loaded_python3_provider = 0
 vim.g.loaded_node_provider = 0
@@ -119,7 +135,7 @@ vim.g.loaded_nvim_dir_plugin = 1
 -- ┃                       Colorscheme                        ┃
 -- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 
--- vim.cmd('colorscheme cat')
+vim.cmd('colorscheme islands-dark')
 
 -- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 -- ┃                      Global Values                       ┃

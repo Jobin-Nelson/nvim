@@ -136,6 +136,7 @@ local servers = {
   -- 'ruff',
   'vtsls',
   'tailwindcss',
+  'biome',
   'emmet_language_server',
   'tinymist',
 }
