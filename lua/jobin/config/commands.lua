@@ -262,3 +262,15 @@ vim.api.nvim_create_user_command('Dfind', function(opts)
     title = ' Dot Files ',
   })
 end, { nargs = '*', complete = 'file' })
+
+vim.api.nvim_create_user_command('Sfind', function(opts)
+  local pattern = opts.fargs[1]
+  local second_brain_dir = vim.fs.normalize('~/playground/second_brain')
+  local cmd = ('git -C {s} ls-files --full-name --format="{s}/%(path)"'):gsub("{s}", second_brain_dir)
+
+  require('jobin.config.find').find_files({
+    cmd = cmd,
+    pattern = pattern,
+    title = ' Second Brain Files ',
+  })
+end, { nargs = '*', complete = 'file' })
