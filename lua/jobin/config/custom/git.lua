@@ -129,6 +129,7 @@ end
 
 ---@param cmd string[]
 ---@param err string
+---@return string[]
 local function system(cmd, err)
   local res = vim.system(cmd):wait()
   if res.code ~= 0 then

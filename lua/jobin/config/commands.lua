@@ -248,8 +248,8 @@ end, { nargs = '*', complete = 'file' })
 
 vim.api.nvim_create_user_command('Dfind', function(opts)
   local pattern = opts.fargs[1]
-  local cmd = ('git --git-dir=%s/.dotfiles/ --work-tree=%s ls-tree --name-only --full-tree -r HEAD'):format(vim.env.HOME,
-    vim.env.HOME)
+  local cmd = ('git --git-dir={h}/.dotfiles/ --work-tree={h} ls-tree --format="{h}/%(path)" --full-tree -r HEAD')
+      :gsub("{h}", vim.env.HOME)
 
   require('jobin.config.find').find_files({
     cmd = cmd,
