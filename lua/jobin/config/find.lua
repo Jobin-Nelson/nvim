@@ -21,6 +21,7 @@
 ---@field cmd string|string[]
 ---@field pattern string?
 ---@field title string?
+---@field cwd string?
 
 -- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 -- ┃                   Core Implementation                    ┃
@@ -53,6 +54,7 @@ end
 function M.find_files(opts)
   local pattern = opts.pattern
   local cmd = opts.cmd
+  local cwd = (opts.cwd and opts.cwd ~= '') and vim.fn.fnamemodify(opts.cwd, ':p') or vim.fn.getcwd()
 
   if type(cmd) == 'string' then
     if pattern and pattern ~= '' then
@@ -61,8 +63,7 @@ function M.find_files(opts)
     cmd = { 'sh', '-c', cmd }
   end
 
-
-  vim.system(cmd, { text = true }, function(res)
+  vim.system(cmd, { text = true, cwd = cwd }, function(res)
     if res.code ~= 0 and res.code ~= 1 then
       vim.schedule(function()
         vim.notify('Command failed: ' .. (res.stderr or ''), vim.log.levels.ERROR)

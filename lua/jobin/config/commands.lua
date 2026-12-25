@@ -209,7 +209,8 @@ vim.api.nvim_create_user_command('Afind', function(opts)
 end, { nargs = 1, complete = 'file' })
 
 vim.api.nvim_create_user_command('Find', function(opts)
-  local pattern = opts.args
+  local pattern = opts.fargs[1]
+  local cwd = opts.fargs[2]
   local cmd = {
     'find', '.', '(',
     '-path', '*/.*',
@@ -227,31 +228,32 @@ vim.api.nvim_create_user_command('Find', function(opts)
 
   require('jobin.config.find').find_files({
     cmd = cmd,
-    title = ' Find Files '
+    title = ' Find Files ',
+    cwd = cwd,
   })
-end, { nargs = '?', complete = 'file' })
-
+end, { nargs = '*', complete = 'file' })
 
 vim.api.nvim_create_user_command('Gfind', function(opts)
-  local pattern = opts.args
+  local pattern = opts.fargs[1]
+  local cwd = opts.fargs[2]
   local cmd = 'git ls-files --full-name'
 
   require('jobin.config.find').find_files({
     cmd = cmd,
     pattern = pattern,
-    title = ' Git Files '
+    title = ' Git Files ',
+    cwd = cwd,
   })
-end, { nargs = '?', complete = 'file' })
-
+end, { nargs = '*', complete = 'file' })
 
 vim.api.nvim_create_user_command('Dfind', function(opts)
-  local pattern = opts.args
+  local pattern = opts.fargs[1]
   local cmd = ('git --git-dir=%s/.dotfiles/ --work-tree=%s ls-tree --name-only --full-tree -r HEAD'):format(vim.env.HOME,
     vim.env.HOME)
 
   require('jobin.config.find').find_files({
     cmd = cmd,
     pattern = pattern,
-    title = ' Dot Files '
+    title = ' Dot Files ',
   })
-end, { nargs = '?', complete = 'file' })
+end, { nargs = '*', complete = 'file' })
