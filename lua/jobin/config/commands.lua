@@ -210,13 +210,15 @@ end, { nargs = 1, complete = 'file' })
 
 vim.api.nvim_create_user_command('Find', function(opts)
   local pattern = opts.fargs[1]
-  local cwd = opts.fargs[2]
+  local cwd = opts.fargs[2] and vim.fn.fnamemodify(opts.fargs[2], ':p')
   local cmd = {
-    'find', '.', '(',
-    '-path', '*/.*',
+    'find', cwd or '.',
+    '(',
+    '-name', '.git',
     '-o', '-name', 'node_modules',
     '-o', '-name', 'venv',
     '-o', '-name', 'undodir',
+    -- '-o', '-name', '.git',
     ')',
     '-prune', '-o', '-type', 'f'
   }
@@ -237,6 +239,9 @@ vim.api.nvim_create_user_command('Gfind', function(opts)
   local pattern = opts.fargs[1]
   local cwd = opts.fargs[2]
   local cmd = 'git ls-files --full-name'
+  if cwd then
+    cmd = cmd .. (' --format="%s%%(path)"'):format(vim.fn.fnamemodify(cwd, ':p'))
+  end
 
   require('jobin.config.find').find_files({
     cmd = cmd,
