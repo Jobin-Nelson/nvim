@@ -145,3 +145,4 @@ local servers = {
 }
 
 vim.lsp.enable(servers)
+vim.lsp.document_color.enable(true, nil, { style = 'virtual' })

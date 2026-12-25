@@ -2,3 +2,4 @@ undodir
 lazy-lock.json
 colors/current.vim
 colors/matugen.lua
+.ruff_cache/
