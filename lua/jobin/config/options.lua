@@ -48,7 +48,7 @@ vim.opt.pumheight = 10
 vim.opt.pumblend = 0
 vim.opt.completeopt = 'fuzzy,menu,menuone,noinsert,popup,preview'
 vim.opt.wildmode = "noselect,list,lastused"
-vim.opt.wildignore = ".git/*,node_modules/*,venv/*,undodir/*,.vim/*"
+vim.opt.wildignore = "*/.git/*,*/node_modules/*,*/venv/*,*/undodir/*,*/.vim/*,*/dist/*,*/build/*,*/target/*,*/.cache/*"
 -- vim.opt.wildignore = "undodir*"
 vim.opt.wildoptions = 'fuzzy,pum'
 vim.opt.wildmenu = true
@@ -114,11 +114,11 @@ vim.opt.formatoptions:remove("2") -- I'm not in gradeschool anymore
 
 -- Netrw
 vim.g.netrw_bufsettings = 'noma nomod nu rnu nowrap ro nobl'
-vim.g.netrw_liststyle = 3 -- tree view
-vim.g.netrw_banner = 0 -- hide the top banner
-vim.g.netrw_winsize = 25 -- fix the left split width
+vim.g.netrw_liststyle = 3    -- tree view
+vim.g.netrw_banner = 0       -- hide the top banner
+vim.g.netrw_winsize = 25     -- fix the left split width
 vim.g.netrw_browse_split = 0 -- open files in the previous window
-vim.g.netrw_altfile = 1 -- keep the alternate file correct
+vim.g.netrw_altfile = 1      -- keep the alternate file correct
 
 -- disabled
 vim.g.loaded_python3_provider = 0
