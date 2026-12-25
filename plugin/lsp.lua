@@ -45,17 +45,17 @@ vim.api.nvim_create_autocmd('LspAttach', {
     end
 
     -- Auto format on save
-    if not client:supports_method('textDocument/willSaveWaitUntil')
-      and client:supports_method('textDocument/formatting') then
-      vim.api.nvim_create_autocmd('BufWritePre', {
-        group = vim.api.nvim_create_augroup('jobin/FormatOnSave', { clear=false }),
-        buffer = ev.buf,
-        callback = function()
-          -- vim.lsp.buf.format({ bufnr = ev.buf, id = client.id, timeout_ms = 1000 })
-          vim.lsp.buf.format({ bufnr = ev.buf, id = client.id, async = false})
-        end,
-      })
-    end
+    -- if not client:supports_method('textDocument/willSaveWaitUntil')
+    --   and client:supports_method('textDocument/formatting') then
+    --   vim.api.nvim_create_autocmd('BufWritePre', {
+    --     group = vim.api.nvim_create_augroup('jobin/FormatOnSave', { clear=true }),
+    --     buffer = ev.buf,
+    --     callback = function()
+    --       -- vim.lsp.buf.format({ bufnr = ev.buf, id = client.id, timeout_ms = 1000 })
+    --       vim.lsp.buf.format({ bufnr = ev.buf, id = client.id, async = false})
+    --     end,
+    --   })
+    -- end
   end,
   desc = 'Create keymaps for lsp attached buffers',
 })
@@ -136,7 +136,7 @@ local servers = {
   'marksman',
   'nil_ls',
   'pyright',
-  'ruff',
+  -- 'ruff',
   'vtsls',
   'tailwindcss',
   -- 'emmet_language_server',
