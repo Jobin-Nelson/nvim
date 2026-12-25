@@ -48,6 +48,12 @@ function M.win_keymaps(opts)
   vim.keymap.set('n', '<leader><C-f>', function()
     require('jobin.config.custom.utils').toggle_floating(opts, ' Find Files ')
   end, { buf = opts.buf })
+
+  vim.keymap.set('n', '<leader><C-a>', function()
+    local sel_file = vim.api.nvim_get_current_line()
+    vim.cmd("$argadd " .. sel_file)
+    vim.notify(sel_file .. ' added to args', vim.log.levels.INFO)
+  end, { buf = opts.buf })
 end
 
 ---@param opts JFindOpts
