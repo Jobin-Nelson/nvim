@@ -1,11 +1,15 @@
 {
-  "link": {
-    "prefix": [
-      "<li"
-    ],
+  "reactArrowFunctionExportComponent": {
+    "prefix": "rafce",
     "body": [
-      "<Link href=\"$1\">$0</Link>"
+      "const ${1:${TM_FILENAME_BASE}} = () => {",
+      "  return (",
+      "    <div>${0}</div>",
+      "  )",
+      "}",
+      "",
+      "export default ${TM_FILENAME_BASE}"
     ],
-    "description": "React native Link"
+    "description": "Creates a React Arrow Function Component with ES7 module system"
   }
 }

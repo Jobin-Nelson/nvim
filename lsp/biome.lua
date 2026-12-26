@@ -11,7 +11,7 @@
 ---
 --- `biome` supports monorepos by default. It will automatically find the `biome.json` corresponding to the package you are working on, as described in the [documentation](https://biomejs.dev/guides/big-projects/#monorepo). This works without the need of spawning multiple instances of `biome`, saving memory.
 
-local function root_markers_with_field(root_files, new_names, field, fname)
+local function root_markers_with_field(root_files, field, fname)
   local path = vim.fn.fnamemodify(fname, ':h')
   local found = vim.fs.find({ 'package.json', 'package.json5' }, { path = path, upward = true, type = 'file' })
   local fields = type(field) == 'string' and { field } or field
@@ -91,7 +91,7 @@ return {
     -- We know that the buffer is using Biome if it has a config file
     -- in its directory tree.
     local filename = vim.api.nvim_buf_get_name(bufnr)
-    biome_config_files = root_markers_with_field(biome_config_files, 'biomejs', filename)
+    biome_config_files = root_markers_with_field(biome_config_files, 'biome', filename)
     local is_buffer_using_biome = vim.fs.find(biome_config_files, {
       path = filename,
       type = 'file',
