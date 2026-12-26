@@ -1,8 +1,8 @@
 vim.api.nvim_create_autocmd('TextYankPost', {
+  group = vim.api.nvim_create_augroup('jobin/TextYankPost', { clear = true }),
   callback = function()
     vim.hl.hl_op { higroup = 'Visual', timeout = 200 }
   end,
-  group = vim.api.nvim_create_augroup('jobin/TextYankPost', { clear = true }),
   pattern = '*',
 })
 
@@ -29,6 +29,13 @@ vim.api.nvim_create_autocmd({ 'FileType' }, {
 --   end,
 -- })
 
+vim.api.nvim_create_autocmd('FileType', {
+  group = vim.api.nvim_create_augroup('jobin/OverrideDefault', { clear = true }),
+  pattern = '*',
+  callback = function(_)
+    vim.opt_local.formatoptions:remove('o')
+  end
+})
 
 vim.api.nvim_create_autocmd('FileType', {
   group = vim.api.nvim_create_augroup('jobin/dir', { clear = true }),

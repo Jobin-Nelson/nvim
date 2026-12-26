@@ -8,7 +8,15 @@
       {
         "language": "markdown",
         "path": "./markdown.json"
-      }
+      },
+      {
+        "language": [
+          "typescript",
+          "javascriptreact",
+          "typescriptreact"
+        ],
+        "path": "./typescript.json"
+      },
     ]
   },
   "name": "my-snippets"

@@ -3,7 +3,7 @@
 -- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 
 vim.api.nvim_create_autocmd('LspAttach', {
-  group = vim.api.nvim_create_augroup('LspAttachKeyMaps', { clear = true }),
+  group = vim.api.nvim_create_augroup('jobin/LspAttachKeyMaps', { clear = true }),
   callback = function(ev)
     local map = function(keys, func, desc, mode)
       vim.keymap.set(mode or 'n', keys, func, { buffer = ev.buf, desc = desc })
@@ -140,7 +140,7 @@ local servers = {
   'vtsls',
   'tailwindcss',
   'biome',
-  -- 'emmet_language_server',
+  'emmet_language_server',
   'tinymist',
 }
 

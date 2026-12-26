@@ -125,7 +125,7 @@ function M.completefunc(findstart, base)
     vim.schedule(function()
       local cur = vim.api.nvim_win_get_cursor(0)
       local row, col = cur[1], cur[2]
-      vim.api.nvim_buf_set_text(0, row-1, col - #base, row-1, col, { "" })
+      vim.api.nvim_buf_set_text(0, row - 1, col - #base, row - 1, col, { "" })
       vim.snippet.expand(only.user_data.snippet_body)
     end)
     return {}
@@ -178,20 +178,20 @@ function M.setup()
 
   -- 2. Optional: Trigger snippet completion menu with <C-x><C-u> and expand on accept
   -- vim.opt.completefunc = "v:lua.require('jobin.config.snippets').completefunc"
-  vim.opt.completefunc = M.completefunc
-  vim.api.nvim_create_autocmd("CompleteDone", {
-    group = vim.api.nvim_create_augroup('jobin/SnippetCompletion', { clear = true }),
-    callback = function()
-      local item = vim.v.completed_item
-      local body = item and item.user_data and item.user_data.snippet_body
-      if body then
-        -- local line = vim.api.nvim_get_current_line()
-        local cur = vim.api.nvim_win_get_cursor(0)
-        vim.api.nvim_buf_set_text(0, cur[1]-1, cur[2] - #item.word, cur[1]-1, cur[2], { "" })
-        vim.snippet.expand(body)
-      end
-    end,
-  })
+  -- vim.opt.completefunc = M.completefunc
+  -- vim.api.nvim_create_autocmd("CompleteDone", {
+  --   group = vim.api.nvim_create_augroup('jobin/SnippetCompletion', { clear = true }),
+  --   callback = function()
+  --     local item = vim.v.completed_item
+  --     local body = item and item.user_data and item.user_data.snippet_body
+  --     if body then
+  --       -- local line = vim.api.nvim_get_current_line()
+  --       local cur = vim.api.nvim_win_get_cursor(0)
+  --       vim.api.nvim_buf_set_text(0, cur[1] - 1, cur[2] - #item.word, cur[1] - 1, cur[2], { "" })
+  --       vim.snippet.expand(body)
+  --     end
+  --   end,
+  -- })
 
   -- 3. Optional: Fuzzy-search snippets using native vim.ui.select
   vim.keymap.set({ "n", "i" }, "<leader><C-s>", M.select, { desc = "Select and insert snippet" })
